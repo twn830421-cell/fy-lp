@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅行小測驗｜鳳洋行天下</title>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N6JHBSC3');</script>
+<style>
+:root{--s:#4C6275;--d:#2F4152;--g:#B8935A;--m:#7A8590;--l:#EEF2F5;--ln:#D5DCE2}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--d);background:#fff;-webkit-font-smoothing:antialiased}
+.w{max-width:880px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:26px;text-align:center;margin:0 0 6px;letter-spacing:.06em}.sub{text-align:center;color:var(--m);margin:0 0 18px;font-size:15px}
+.h2{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--s);font-size:15px;letter-spacing:.2em;margin:0 0 10px}.h2:before,.h2:after{content:"";height:1px;width:40px;background:var(--s)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}.tabs button{border:1.5px solid var(--s);background:#fff;color:var(--s);border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}.tabs button.on{background:var(--s);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{border:1.5px solid var(--s);border-radius:10px;padding:18px;cursor:pointer;background:#fff;transition:transform .25s,box-shadow .25s;text-align:left;font:inherit;color:inherit;opacity:0;transform:translateY(14px);animation:up .5s forwards}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(47,65,82,.12)}@keyframes up{to{opacity:1;transform:none}}
+.card .ic{font-size:28px}.card .tg{display:inline-block;border:1px solid var(--g);color:var(--g);border-radius:99px;font-size:12px;padding:2px 9px;margin:8px 0 6px}.card b{display:block;font-size:17px;margin-bottom:4px}.card p{margin:0;color:var(--m);font-size:14px;line-height:1.6}
+.qz{display:none}.bar{height:6px;background:var(--l);border-radius:9px;overflow:hidden;margin:6px 0 20px}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .4s}
+.qt{font-size:21px;margin:0 0 16px;line-height:1.5}.op{display:block;width:100%;text-align:left;border:1.5px solid var(--ln);border-radius:10px;background:#fff;padding:14px 16px;margin:0 0 10px;font:inherit;font-size:16px;color:var(--d);cursor:pointer;transition:border-color .2s,background .2s}.op:hover{border-color:var(--s);background:var(--l)}
+.fade{animation:fd .35s}@keyframes fd{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.back{background:none;border:0;color:var(--m);font:inherit;cursor:pointer;padding:4px 0;margin-bottom:6px}
+.res{border:1.5px solid var(--s);border-radius:12px;padding:22px;text-align:center}.res .ic{font-size:40px}.res h2{margin:6px 0 8px;font-size:24px}.res p{color:var(--s);line-height:1.7;margin:0 0 12px}
+.res ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.res li{border:1px solid var(--g);color:var(--g);border-radius:99px;padding:4px 12px;font-size:14px}
+.note{font-size:13px;color:var(--m);margin:0 0 14px}
+.btn{display:inline-block;background:var(--g);color:#fff;border:0;border-radius:99px;padding:12px 22px;font:inherit;font-size:15px;text-decoration:none;cursor:pointer;margin:4px}.btn.o{background:#fff;color:var(--s);border:1.5px solid var(--s)}
+form{margin:16px auto 0;max-width:420px;text-align:left;border-top:1px dashed var(--ln);padding-top:16px}form label{display:block;font-size:14px;color:var(--s);margin:0 0 10px}form input[type=text],form input[type=tel]{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:8px;font:inherit;font-size:16px}
+.ck{display:flex;gap:8px;align-items:flex-start}.msg{text-align:center;font-size:14px;margin-top:8px;color:var(--s)}
+@media(max-width:640px){.w{padding:18px 14px 30px}h1{font-size:22px}.qt{font-size:18px}}
+</style></head><body>
+<div class="w">
+<div id="home"><div class="h2">鳳洋行天下</div><h1>旅行小測驗</h1><p class="sub">選一個身分，1 分鐘找出你們最適合的旅行方式與目的地<br>所有行程 6 人即可成團</p><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></div>
+<div class="qz" id="qz"><button class="back" id="bk">← 回到測驗列表</button><div class="h2" id="qa"></div><div class="bar"><i id="pb"></i></div><div id="qb"></div></div>
+</div>
+<script>// 測驗資料：每題選項 s = 加分給哪個結果
+window.QZ = {
+corp1:{aud:"企業員旅",icon:"🏢",t:"你們公司適合哪一種員工旅遊？",d:"5 題，看出你們團隊最對味的員旅型態。",lp:"https://www.feng-yang.com/%E8%A9%A2%E5%83%B9",
+ q:[["今年員旅最想達成的目標？",[["犒賞大家，好好放鬆","relax"],["凝聚團隊、跨部門認識","team"],["獎勵績優同仁","reward"],["讓員工帶家人一起來","family"]]],
+ ["大家能請的假大概？",[["週五＋週末兩天一夜","relax"],["三到四天","team"],["五天以上沒問題","reward"],["週末一天就好","family"]]],
+ ["同仁組成比較像？",[["年輕人多，愛拍照打卡","team"],["資深主管多，重視品質","reward"],["有家庭的同仁多","family"],["各年齡都有","relax"]]],
+ ["行程裡最不能少的？",[["溫泉或好飯店","relax"],["團隊活動或晚會","team"],["特色餐廳與獨家體驗","reward"],["小孩也玩得開心的景點","family"]]],
+ ["預算的想法？",[["公司補助為主，員工不自費","relax"],["公司出一部分，員工可加價","team"],["績優名額，品質優先","reward"],["眷屬自費，同仁補助","family"]]]],
+ r:{relax:["放鬆犒賞型","兩天一夜到三天的國內或近程行程，主打好住好吃、節奏輕鬆，讓大家真的休息到。",["國內溫泉兩天一夜","沖繩、九州三到四天","飯店內團體晚宴"]],
+  team:["團隊凝聚型","在行程中安排共同任務與晚會，讓跨部門同事有機會認識彼此。",["團隊任務遊戲","主題晚會與頒獎","分組自由行半日"]],
+  reward:["獎勵旅遊型","名額制、品質優先，行程加入少見的體驗，讓被獎勵的人有感。",["北海道、京都季節限定體驗","特色餐廳包場","專屬領隊全程"]],
+  family:["家庭日型","邀請眷屬同行，景點與節奏兼顧大人小孩，同仁對公司的好感會延伸到家人。",["國內親子景點一日或兩日","眷屬分開報名與收費","寶寶車與長輩友善安排"]]}},
+corp2:{aud:"企業員旅",icon:"📋",t:"員旅承辦人準備度檢查",d:"第一次被交辦員旅？5 題看看你準備到哪一步。",lp:"https://www.feng-yang.com/%E8%A9%A2%E5%83%B9",
+ q:[["你已經知道大概人數了嗎？",[["已經有名單","ready"],["有估計範圍","mid"],["還不知道","start"]]],
+ ["出發時間決定了嗎？",[["日期確定","ready"],["有幾個候選月份","mid"],["還沒討論","start"]]],
+ ["預算怎麼來？",[["已核定金額","ready"],["有大概範圍","mid"],["要等提案再決定","start"]]],
+ ["需要正式報價單或發票報帳嗎？",[["需要，格式也清楚","ready"],["需要，但不確定要哪些","mid"],["還沒問會計","start"]]],
+ ["同仁的意見調查做了嗎？",[["做了，有結果","ready"],["做到一半","mid"],["還沒開始","start"]]]],
+ r:{ready:["準備完成，可以比稿了","資料大多到位，下一步是請 2–3 家旅行社依同一份需求提案，比內容和服務，不只比價。",["整理成一頁需求單","約提案說明時間","確認報帳與發票格式"]],
+  mid:["方向有了，差幾塊拼圖","先把人數範圍、候選月份、預算區間寫下來，旅行社就能給出比較準的建議。",["發一份同仁意見調查","跟會計確認報帳文件","先詢問 1–2 個方案方向"]],
+  start:["剛起步，先別急著找報價","先確認三件事：大概人數、候選時間、預算從哪裡來。這三個決定了大部分的選項。",["跟主管確認目標與預算","調查同仁可出發時間","需要的話，請我們幫你列需求清單"]]}},
+corp3:{aud:"企業員旅",icon:"🧭",t:"你們團隊的旅行性格是？",d:"從團隊日常看出最適合的出遊方式。",lp:"https://www.feng-yang.com/%E8%A9%A2%E5%83%B9",
+ q:[["團隊下班後最常？",[["聚餐續攤","party"],["各自回家休息","chill"],["一起運動","active"],["讀書會或講座","learn"]]],
+ ["開會時的氣氛？",[["很熱鬧","party"],["安靜有效率","chill"],["站著開都可以","active"],["喜歡討論新觀念","learn"]]],
+ ["理想的旅行一天？",[["白天玩、晚上派對","party"],["睡到自然醒","chill"],["健行或騎車","active"],["參訪特色企業或工廠","learn"]]],
+ ["紀念品你會買？",[["大家一起的團體照","party"],["香氛或伴手禮","chill"],["運動裝備","active"],["在地文創","learn"]]],
+ ["回來最想分享的？",[["晚會的爆笑片段","party"],["終於睡飽了","chill"],["完成了一段路線","active"],["看到的新做法","learn"]]]],
+ r:{party:["熱鬧派對型","行程安排一晚主題晚會或包場餐敘，其他時間保留彈性。",["主題晚會","團體合照與影片","城市夜生活半日"]],
+  chill:["療癒放鬆型","少換飯店、少趕路，溫泉、SPA、景觀餐廳是重點。",["溫泉旅館連住","自由活動時間多","景觀餐廳"]],
+  active:["戶外行動型","加入健行、單車、浮潛等活動，難度分級讓每個人都能參加。",["單車或健行路線","浮潛體驗","戶外團隊任務"]],
+  learn:["學習參訪型","把企業參訪、產業交流排進行程，兼顧學習與旅遊。",["企業或工廠參訪","在地產業交流","主題講座"]]}},
+fam1:{aud:"家族旅遊",icon:"👵",t:"三代同堂最適合去哪？",d:"長輩、爸媽、小孩都開心的目的地配對。",lp:"https://www.feng-yang.com/group-family",
+ q:[["家裡最年長的成員？",[["70 歲以上，走路要慢慢來","slow"],["60 多歲，體力還不錯","jp"],["50 多歲，很能走","sea"]]],
+ ["最小的孩子？",[["學齡前","sea"],["國小","jp"],["國高中以上","slow"]]],
+ ["大家最期待的？",[["泡溫泉","slow"],["主題樂園","jp"],["海邊玩水","sea"],["美食","jp"]]],
+ ["可以搭幾小時飛機？",[["3 小時內","jp"],["5 小時內","sea"],["國內就好","slow"]]],
+ ["最怕的狀況？",[["長輩太累","slow"],["小孩無聊","jp"],["天氣太冷","sea"]]]],
+ r:{slow:["慢步調溫泉型","國內或近程溫泉地，少換飯店、景點間距短，長輩不趕。",["國內溫泉兩天一夜","九州溫泉","每天只排 2–3 個點"]],
+  jp:["日本親子樂園型","交通方便、餐飲選擇多，大人小孩都有得玩。",["沖繩水族館","大阪主題樂園","北海道夏季牧場"]],
+  sea:["海島度假型","一間好飯店住到底，小孩玩水、大人放空。",["峇里島","沖繩海灘飯店","墾丁或澎湖"]]}},
+fam2:{aud:"家族旅遊",icon:"👨‍👩‍👧",t:"你們家是哪一種旅行家族？",d:"看看你們家出遊的默契。",lp:"https://www.feng-yang.com/group-family",
+ q:[["出門前誰負責排行程？",[["都是我，好累","plan"],["大家一起討論","fun"],["說走就走","free"],["長輩說了算","classic"]]],
+ ["旅途中最常吵架的原因？",[["要去哪裡吃","fun"],["起床時間","free"],["行程太滿","plan"],["購物停太久","classic"]]],
+ ["拍照風格？",[["一定要全家福","classic"],["搞笑照","fun"],["風景照就好","free"],["每個點都要拍","plan"]]],
+ ["住宿偏好？",[["同一間住到底","free"],["每晚換地方","plan"],["有大房間大家擠一起","fun"],["溫泉旅館","classic"]]],
+ ["回家後最常說？",[["下次換別人排","plan"],["好想再去","fun"],["終於休息到了","free"],["長輩很開心","classic"]]]],
+ r:{plan:["行程規劃辛苦型","你是家裡的總召！把排行程、訂車訂房交出去，你也能好好玩。",["包車與路線交給專人","整理家人需求清單","保留自由時間"]],
+  fun:["歡樂熱鬧型","重點是大家在一起，安排包廂餐敘和團體活動。",["家族包廂餐敘","家族旗或布條合照","親子體驗活動"]],
+  free:["隨性放鬆型","不用排太滿，一間舒服的飯店加幾個輕鬆景點就好。",["海島度假飯店","半日自由活動","慢遊小鎮"]],
+  classic:["孝親傳統型","以長輩為主角，安排他們喜歡的景點與節奏。",["溫泉與寺廟巡禮","長輩生日慶祝","無障礙友善安排"]]}},
+biz1:{aud:"商業社團",icon:"🤝",t:"你們社團的交流參訪風格",d:"扶輪社、獅子會、商會、協會都適用。",lp:"https://www.feng-yang.com/group-biz-club",
+ q:[["這次出遊的主要目的？",[["拜訪友好社或姊妹會","visit"],["產業參訪學習","study"],["社友聯誼放鬆","social"],["年會或授證觀摩","event"]]],
+ ["社友最在意的？",[["正式拜會流程","visit"],["能看到產業現場","study"],["吃好住好","social"],["活動時間準確","event"]]],
+ ["是否攜眷？",[["多數攜眷","social"],["部分攜眷","visit"],["社友為主","study"]]],
+ ["行程中需要？",[["交換旗幟與致詞","visit"],["翻譯與參訪接洽","study"],["高爾夫或特色餐敘","social"],["配合大會日程接送","event"]]],
+ ["收費方式？",[["社費補助加個人自付","social"],["分開開收據","visit"],["依公司報帳","study"],["依活動分項","event"]]]],
+ r:{visit:["友好社拜會型","行程圍繞拜會與交流，安排正式場合的交通、禮品與流程。",["拜會行程與禮品準備","晚宴場地","眷屬分線行程"]],
+  study:["產業考察型","以參訪產業與企業為主軸，兼顧當地文化。",["工廠或企業參訪","翻譯安排","考察心得整理"]],
+  social:["社友聯誼型","以放鬆和交流為主，安排好的餐敘與輕鬆景點。",["特色餐敘","高爾夫半日","眷屬同樂行程"]],
+  event:["年會出席型","配合大會時程，交通、住宿、接送準時最重要。",["大會周邊住宿","團體接駁","會後延伸旅遊"]]}},
+biz2:{aud:"商業社團",icon:"🗺️",t:"年度社團旅遊目的地配對",d:"5 題找出社友最可能喜歡的地方。",lp:"https://www.feng-yang.com/group-biz-club",
+ q:[["社友平均年齡？",[["40 歲以下","sea"],["40–60 歲","jp"],["60 歲以上","culture"]]],
+ ["偏好的氣候？",[["溫暖","sea"],["四季分明","jp"],["都可以","culture"]]],
+ ["最想安排的體驗？",[["美食與購物","jp"],["歷史文化","culture"],["高爾夫或海島","sea"]]],
+ ["天數？",[["4 天內","jp"],["5–7 天","culture"],["彈性","sea"]]],
+ ["出遊季節？",[["春秋","jp"],["冬天","sea"],["夏天","culture"]]]],
+ r:{jp:["日本精緻型","交通與餐飲品質穩定，適合各年齡社友。",["京都、大阪","北海道","九州溫泉"]],
+  sea:["東南亞度假型","氣候溫暖，可結合高爾夫與海島。",["泰國","馬來西亞","峇里島"]],
+  culture:["文化深度型","以歷史人文為主題，行程節奏較慢。",["德國、瑞士","中東歐","日本古都"]]}},
+sport1:{aud:"運動社團",icon:"⛳",t:"你們的運動假期該去哪？",d:"高爾夫、浮潛、登山、單車都有答案。",lp:"https://www.feng-yang.com/group-sport-club",
+ q:[["你們的運動是？",[["高爾夫","golf"],["浮潛或潛水","sea"],["登山健行","hike"],["單車","bike"]]],
+ ["隊友的程度？",[["老手居多","hike"],["新手居多","sea"],["程度落差大","golf"],["都很有經驗","bike"]]],
+ ["除了運動還想？",[["溫泉","golf"],["海邊放空","sea"],["看山景","hike"],["吃在地小吃","bike"]]],
+ ["裝備怎麼處理？",[["自己帶球具","golf"],["現場租借","sea"],["自己的鞋與背包","hike"],["要租車或托運","bike"]]],
+ ["有家人同行嗎？",[["有，家人不下場","golf"],["有，大家都玩水","sea"],["沒有，隊友為主","hike"],["部分家人同行","bike"]]]],
+ r:{golf:["高爾夫球旅型","依球場時段排行程，不下場的家人另有安排。",["沖繩、九州球場","泰國球場","球場周邊溫泉"]],
+  sea:["海島浮潛型","選對季節與海況，新手也能安心下水。",["沖繩慶良間","峇里島","綠島、小琉球"]],
+  hike:["山岳健行型","依體力分級，安排山屋或山腳住宿與交通。",["日本上高地","合歡山","加拿大洛磯山"]],
+  bike:["單車慢旅型","路線、補給車與行李接駁一起安排。",["日本島波海道","花東縱谷","台灣環島分段"]]}},
+sport2:{aud:"運動社團",icon:"🏃",t:"隊友出國強度測驗",d:"看看你們適合輕鬆版還是挑戰版。",lp:"https://www.feng-yang.com/group-sport-club",
+ q:[["平常練習頻率？",[["每週 3 次以上","hard"],["每週 1–2 次","mid"],["偶爾","easy"]]],
+ ["一天能接受的運動時間？",[["6 小時以上","hard"],["3–5 小時","mid"],["2 小時內","easy"]]],
+ ["住宿要求？",[["能睡就好","hard"],["乾淨舒適","mid"],["要有好飯店","easy"]]],
+ ["隊上年齡層？",[["30 歲以下多","hard"],["混齡","mid"],["50 歲以上多","easy"]]],
+ ["這次最想要？",[["挑戰紀錄","hard"],["運動加旅遊","mid"],["輕鬆動一動","easy"]]]],
+ r:{hard:["挑戰版","可以安排較長距離或較高難度的路線，記得預留休息日。",["長距離單車路線","高山健行","全天出海"]],
+  mid:["均衡版","上午運動、下午觀光，兼顧強度與旅遊。",["半日運動加景點","一場球加溫泉","浮潛加海灘"]],
+  easy:["樂活版","以體驗為主，強度低，重點是隊友一起出遊。",["平路單車","步道健行","體驗課程"]]}},
+temple1:{aud:"宮廟進香",icon:"🏮",t:"進香參訪準備度檢查",d:"宮廟主委、總幹事、香客都可以測。",lp:"https://www.feng-yang.com/group-temple",
+ q:[["日期確定了嗎？",[["已擲筊或決定","ready"],["有幾個候選日","mid"],["還沒決定","start"]]],
+ ["人數？",[["名單已確定","ready"],["有估計","mid"],["還在報名中","start"]]],
+ ["隨香物品與神轎？",[["清單都有了","ready"],["大概知道","mid"],["還要問","start"]]],
+ ["交通與車輛？",[["已確認需求","ready"],["知道要幾台車","mid"],["還沒算","start"]]],
+ ["用餐與住宿？",[["已決定","ready"],["有方向","mid"],["還沒想","start"]]]],
+ r:{ready:["準備周全","大方向都確定了，剩下細節交給專人確認時間與路線即可。",["確認各站時間","車輛與停車","餐食葷素安排"]],
+  mid:["方向有了","先把日期、人數、車輛需求寫下來，就能開始排路線。",["整理報名名單","確認隨香物品","列出參拜各站"]],
+  start:["剛開始規劃","先決定日期與預估人數，其他可以一起討論。",["擲筊或決定日期","開放報名","需要的話請我們協助列清單"]]}},
+temple2:{aud:"宮廟進香",icon:"🙏",t:"適合你們的進香交流行程",d:"找出最適合的進香型態。",lp:"https://www.feng-yang.com/group-temple",
+ q:[["這次的目的？",[["回祖廟進香","home"],["友宮交流","friend"],["信眾平安遊","tour"]]],
+ ["參與者年齡？",[["長輩多","home"],["各年齡","tour"],["中壯年多","friend"]]],
+ ["天數？",[["一日來回","home"],["兩天一夜","friend"],["三天以上","tour"]]],
+ ["除了參拜還想？",[["吃在地美食","tour"],["與友宮聯誼","friend"],["專心參拜","home"]]],
+ ["住宿？",[["當天回","home"],["香客大樓或飯店","friend"],["溫泉或觀光飯店","tour"]]]],
+ r:{home:["祖廟進香型","以參拜流程為主，時間精準、長輩不累。",["北港朝天宮","南鯤鯓代天府","一日來回路線"]],
+  friend:["友宮交流型","安排交流時段與聯誼餐敘，雙方往來順暢。",["友宮交流行程","聯誼餐敘","兩天一夜住宿"]],
+  tour:["平安遊型","參拜之外加入景點與美食，讓信眾一起出遊。",["進香加觀光","溫泉住宿","在地美食"]]}}
+};
+</script>
+<script>
+var CID="3a8fa65b-a97a-4774-9452-28b398c3c997",FORM="47f62425-e3d8-46a6-94c1-2816e291504c",LINE="https://lin.ee/XmjQRIon";
+var dl=window.dataLayer=window.dataLayer||[];var $=function(i){return document.getElementById(i)};
+var P=new URLSearchParams(location.search),AUD=["全部","企業員旅","家族旅遊","商業社團","運動社團","宮廟進香"],cur="全部";
+var src=P.get("utm_source")||P.get("src")||(document.referrer?"embed":"direct");
+function tabs(){$("tabs").innerHTML=AUD.map(function(a){return'<button class="'+(a==cur?"on":"")+'" data-a="'+a+'">'+a+'</button>'}).join("");}
+function grid(){var h="",n=0;for(var k in QZ){var z=QZ[k];if(cur!="全部"&&z.aud!=cur)continue;h+='<button class="card" style="animation-delay:'+(n++*60)+'ms" data-q="'+k+'"><span class="ic">'+z.icon+'</span><br><span class="tg">'+z.aud+'</span><b>'+z.t+'</b><p>'+z.d+'</p></button>'}$("grid").innerHTML=h}
+$("tabs").onclick=function(e){var a=e.target.getAttribute("data-a");if(!a)return;cur=a;tabs();grid()};
+$("grid").onclick=function(e){var c=e.target.closest(".card");if(c)start(c.getAttribute("data-q"))};
+$("bk").onclick=function(){$("qz").style.display="none";$("home").style.display="block";scrollTo(0,0)};
+var Z,K,i,sc,ans;
+function start(k){K=k;Z=QZ[k];i=0;sc={};ans=[];$("home").style.display="none";$("qz").style.display="block";$("qa").textContent=Z.aud+"｜"+Z.t;dl.push({event:"quiz_start",quiz_id:k,quiz_audience:Z.aud});q();scrollTo(0,0)}
+function q(){var x=Z.q[i];$("pb").style.width=(i/Z.q.length*100)+"%";$("qb").innerHTML='<div class="fade"><p class="note">第 '+(i+1)+' / '+Z.q.length+' 題</p><h3 class="qt">'+x[0]+'</h3>'+x[1].map(function(o,j){return'<button class="op" data-j="'+j+'">'+o[0]+'</button>'}).join("")+'</div>'}
+$("qb").onclick=function(e){var b=e.target.closest(".op");if(!b)return;var o=Z.q[i][1][+b.getAttribute("data-j")];sc[o[1]]=(sc[o[1]]||0)+1;ans.push(Z.q[i][0]+"："+o[0]);i++;if(i<Z.q.length)q();else done()};
+function tok(){try{var c=JSON.parse(sessionStorage.getItem("fyTok")||"null");if(c&&c.exp>Date.now())return Promise.resolve(c.t)}catch(e){}return fetch("https://www.wixapis.com/oauth2/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientId:CID,grantType:"anonymous"})}).then(function(r){return r.json()}).then(function(j){try{sessionStorage.setItem("fyTok",JSON.stringify({t:j.access_token,exp:Date.now()+3e6}))}catch(e){}return j.access_token})}
+function send(sub){return tok().then(function(t){return fetch("https://www.wixapis.com/form-submission-service/v4/submissions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":t},body:JSON.stringify({submission:{formId:FORM,submissions:sub}})})}).then(function(r){return r.ok})}
+var R,code;
+function base(){return{audience_5019:Z.aud,quiz_id_af63:K+"｜"+Z.t,result_code_3f66:code,result_title_b276:R[0],answers_493a:ans.join("\n")+"\n來源："+src}}
+function done(){$("pb").style.width="100%";code=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]})[0];R=Z.r[code];
+dl.push({event:"quiz_complete",quiz_id:K,quiz_audience:Z.aud,quiz_result:code,quiz_result_title:R[0]});
+send(base()).catch(function(){});
+$("qb").innerHTML='<div class="res fade"><div class="ic">'+Z.icon+'</div><div class="h2">你們的結果</div><h2>'+R[0]+'</h2><p>'+R[1]+'</p><ul>'+R[2].map(function(s){return"<li>"+s+"</li>"}).join("")+'</ul><p class="note">實際行程依人數、日期與需求調整，6 人即可成團</p>'+
+'<a class="btn" target="_top" href="'+LINE+'" id="ln">用 LINE 問專人</a><a class="btn o" target="_top" href="'+Z.lp+'">看相關行程</a><button class="btn o" id="ag">再測一次</button>'+
+'<form id="f"><p class="note" style="text-align:center">想收到依這個結果整理的規劃建議？留下聯絡方式，專人會與你聯繫</p><label>稱呼<input type="text" name="n" required maxlength="40"></label><label>手機<input type="tel" name="p" required placeholder="0912345678"></label><label class="ck"><input type="checkbox" name="c" required><span>我同意鳳洋行天下依測驗結果與我聯繫</span></label><button class="btn" style="width:100%">送出需求單</button><div class="msg" id="mg"></div></form></div>';
+$("ag").onclick=function(){start(K)};$("ln").onclick=function(){dl.push({event:"quiz_line_click",quiz_id:K,quiz_result:code})};
+$("f").onsubmit=function(e){e.preventDefault();var f=e.target,p=f.p.value.replace(/[^\d+]/g,"");if(/^09\d{8}$/.test(p))p="+886"+p.slice(1);if(!/^\+\d{9,15}$/.test(p)){$("mg").textContent="請輸入正確的手機號碼";return}
+var s=base();s.name_7ba7=f.n.value.trim();s.phone_5933=p;s.want_contact_0a1b=true;$("mg").textContent="送出中…";
+send(s).then(function(ok){if(ok){dl.push({event:"quiz_lead",quiz_id:K,quiz_audience:Z.aud,quiz_result:code});f.innerHTML='<p class="msg">已收到！專人會盡快與你聯繫 🙌</p>'}else $("mg").textContent="送出失敗，請稍後再試，或直接用 LINE 傳訊息給我們"}).catch(function(){$("mg").textContent="送出失敗，請稍後再試，或直接用 LINE 傳訊息給我們"})}}
+var pa=P.get("a");if(pa&&AUD.indexOf(pa)>0)cur=pa;tabs();grid();var pq=P.get("q");if(pq&&QZ[pq])start(pq);
+</script></body></html>
