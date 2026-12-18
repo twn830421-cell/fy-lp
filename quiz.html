@@ -22,10 +22,35 @@ h1{font-size:26px;text-align:center;margin:0 0 6px;letter-spacing:.06em}.sub{tex
 .btn{display:inline-block;background:var(--g);color:#fff;border:0;border-radius:99px;padding:12px 22px;font:inherit;font-size:15px;text-decoration:none;cursor:pointer;margin:4px}.btn.o{background:#fff;color:var(--s);border:1.5px solid var(--s)}
 form{margin:16px auto 0;max-width:420px;text-align:left;border-top:1px dashed var(--ln);padding-top:16px}form label{display:block;font-size:14px;color:var(--s);margin:0 0 10px}form input[type=text],form input[type=tel]{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:8px;font:inherit;font-size:16px}
 .ck{display:flex;gap:8px;align-items:flex-start}.msg{text-align:center;font-size:14px;margin-top:8px;color:var(--s)}
+
+.hero{position:relative;height:300px;background:#4C6275;border-radius:16px;overflow:hidden;margin:0 0 22px;color:#fff;display:flex;align-items:flex-end}
+.hero .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1.6s,transform 9s ease-out}
+.hero .sl.on{opacity:1;transform:scale(1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,65,82,.05),rgba(47,65,82,.78))}
+.hero .tx{position:relative;z-index:2;padding:22px 22px 20px;width:100%}
+.hero .tx .h2{color:#e9dcc3;justify-content:flex-start}.hero .tx .h2:before{display:none}.hero .tx .h2:after{background:#e9dcc3}
+.hero h1{color:#fff;text-align:left;margin:0 0 6px;opacity:0;transform:translateY(18px);animation:up .9s .2s forwards}
+.hero .sub{color:#eef2f5;text-align:left;margin:0;opacity:0;transform:translateY(18px);animation:up .9s .4s forwards}
+.badge{position:absolute;top:16px;right:16px;z-index:2;background:#B8935A;color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.card{position:relative;overflow:hidden}.card:before{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(184,147,90,.14),transparent);transform:skewX(-20deg);transition:left .8s}.card:hover:before{left:130%}
+.card .ic{display:inline-block;transition:transform .4s}.card:hover .ic{transform:scale(1.18) rotate(-6deg)}
+.bar i{background:linear-gradient(90deg,#B8935A,#d8b682,#B8935A);background-size:200% 100%;animation:sh 2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.op{opacity:0;transform:translateY(10px);animation:up .45s forwards}
+.op:active{transform:scale(.98)}
+.res{position:relative;overflow:hidden;animation:pop .6s cubic-bezier(.2,.9,.3,1.2)}@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.res .ic{display:inline-block;animation:bounce 1.2s .2s both}@keyframes bounce{0%{transform:scale(0)}50%{transform:scale(1.25)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+.ring{position:absolute;left:50%;top:58px;width:10px;height:10px;margin:-5px;border-radius:50%;border:2px solid #B8935A;animation:ring 1.4s ease-out forwards;pointer-events:none}@keyframes ring{to{width:360px;height:360px;margin:-180px;opacity:0}}
+.cf{position:absolute;top:58px;left:50%;width:7px;height:11px;border-radius:2px;pointer-events:none;animation:cf 1.6s ease-out forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.res li{opacity:0;transform:translateY(8px);animation:up .5s forwards}
+form{animation:up .6s .6s both}form input[type=text],form input[type=tel]{transition:border-color .3s,box-shadow .3s}form input:focus{outline:none;border-color:#B8935A;box-shadow:0 0 0 3px rgba(184,147,90,.18)}
+form .btn{animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(184,147,90,.45)}50%{box-shadow:0 0 0 10px rgba(184,147,90,0)}}
+@media(max-width:640px){.hero{height:230px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.op,.res li,.hero h1,.hero .sub,.card{opacity:1!important;transform:none!important}}
+
 @media(max-width:640px){.w{padding:18px 14px 30px}h1{font-size:22px}.qt{font-size:18px}}
 </style></head><body>
 <div class="w">
-<div id="home"><div class="h2">鳳洋行天下</div><h1>旅行小測驗</h1><p class="sub">選一個身分，1 分鐘找出你們最適合的旅行方式與目的地<br>所有行程 6 人即可成團</p><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></div>
+<div id="home"><div class="hero" id="hero"><span class="badge">6 人即可成團</span><div class="tx"><div class="h2">鳳洋行天下</div><h1>旅行小測驗</h1><p class="sub">選一個身分，1 分鐘找出你們最適合的旅行方式與目的地</p></div></div><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></div>
 <div class="qz" id="qz"><button class="back" id="bk">← 回到測驗列表</button><div class="h2" id="qa"></div><div class="bar"><i id="pb"></i></div><div id="qb"></div></div>
 </div>
 <script>// 測驗資料：每題選項 s = 加分給哪個結果
@@ -148,7 +173,7 @@ $("grid").onclick=function(e){var c=e.target.closest(".card");if(c)start(c.getAt
 $("bk").onclick=function(){$("qz").style.display="none";$("home").style.display="block";scrollTo(0,0)};
 var Z,K,i,sc,ans;
 function start(k){K=k;Z=QZ[k];i=0;sc={};ans=[];$("home").style.display="none";$("qz").style.display="block";$("qa").textContent=Z.aud+"｜"+Z.t;dl.push({event:"quiz_start",quiz_id:k,quiz_audience:Z.aud});q();scrollTo(0,0)}
-function q(){var x=Z.q[i];$("pb").style.width=(i/Z.q.length*100)+"%";$("qb").innerHTML='<div class="fade"><p class="note">第 '+(i+1)+' / '+Z.q.length+' 題</p><h3 class="qt">'+x[0]+'</h3>'+x[1].map(function(o,j){return'<button class="op" data-j="'+j+'">'+o[0]+'</button>'}).join("")+'</div>'}
+function q(){var x=Z.q[i];$("pb").style.width=(i/Z.q.length*100)+"%";$("qb").innerHTML='<div class="fade"><p class="note">第 '+(i+1)+' / '+Z.q.length+' 題</p><h3 class="qt">'+x[0]+'</h3>'+x[1].map(function(o,j){return'<button class="op" style="animation-delay:'+(j*70)+'ms" data-j="'+j+'">'+o[0]+'</button>'}).join("")+'</div>'}
 $("qb").onclick=function(e){var b=e.target.closest(".op");if(!b)return;var o=Z.q[i][1][+b.getAttribute("data-j")];sc[o[1]]=(sc[o[1]]||0)+1;ans.push(Z.q[i][0]+"："+o[0]);i++;if(i<Z.q.length)q();else done()};
 function tok(){try{var c=JSON.parse(sessionStorage.getItem("fyTok")||"null");if(c&&c.exp>Date.now())return Promise.resolve(c.t)}catch(e){}return fetch("https://www.wixapis.com/oauth2/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientId:CID,grantType:"anonymous"})}).then(function(r){return r.json()}).then(function(j){try{sessionStorage.setItem("fyTok",JSON.stringify({t:j.access_token,exp:Date.now()+3e6}))}catch(e){}return j.access_token})}
 function send(sub){return tok().then(function(t){return fetch("https://www.wixapis.com/form-submission-service/v4/submissions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":t},body:JSON.stringify({submission:{formId:FORM,submissions:sub}})})}).then(function(r){return r.ok})}
@@ -157,12 +182,14 @@ function base(){return{audience_5019:Z.aud,quiz_id_af63:K+"｜"+Z.t,result_code_
 function done(){$("pb").style.width="100%";code=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]})[0];R=Z.r[code];
 dl.push({event:"quiz_complete",quiz_id:K,quiz_audience:Z.aud,quiz_result:code,quiz_result_title:R[0]});
 send(base()).catch(function(){});
-$("qb").innerHTML='<div class="res fade"><div class="ic">'+Z.icon+'</div><div class="h2">你們的結果</div><h2>'+R[0]+'</h2><p>'+R[1]+'</p><ul>'+R[2].map(function(s){return"<li>"+s+"</li>"}).join("")+'</ul><p class="note">實際行程依人數、日期與需求調整，6 人即可成團</p>'+
+$("qb").innerHTML='<div class="res fade"><div class="ic">'+Z.icon+'</div><div class="h2">你們的結果</div><h2>'+R[0]+'</h2><p>'+R[1]+'</p><ul>'+R[2].map(function(s,j){return'<li style="animation-delay:'+(400+j*120)+'ms">'+s+"</li>"}).join("")+'</ul><p class="note">實際行程依人數、日期與需求調整，6 人即可成團</p>'+
 '<a class="btn" target="_top" href="'+LINE+'" id="ln">用 LINE 問專人</a><a class="btn o" target="_top" href="'+Z.lp+'">看相關行程</a><button class="btn o" id="ag">再測一次</button>'+
 '<form id="f"><p class="note" style="text-align:center">想收到依這個結果整理的規劃建議？留下聯絡方式，專人會與你聯繫</p><label>稱呼<input type="text" name="n" required maxlength="40"></label><label>手機<input type="tel" name="p" required placeholder="0912345678"></label><label class="ck"><input type="checkbox" name="c" required><span>我同意鳳洋行天下依測驗結果與我聯繫</span></label><button class="btn" style="width:100%">送出需求單</button><div class="msg" id="mg"></div></form></div>';
+var rs=document.querySelector(".res");if(rs&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var rg=document.createElement("i");rg.className="ring";rs.appendChild(rg);for(var c=0;c<26;c++){var p=document.createElement("i");p.className="cf";var a=Math.random()*6.28,dd=90+Math.random()*130;p.style.setProperty("--x",Math.cos(a)*dd+"px");p.style.setProperty("--y",Math.sin(a)*dd+"px");p.style.setProperty("--r",(Math.random()*540)+"deg");p.style.background=["#B8935A","#d8b682","#4C6275","#EEF2F5"][c%4];rs.appendChild(p)}}
 $("ag").onclick=function(){start(K)};$("ln").onclick=function(){dl.push({event:"quiz_line_click",quiz_id:K,quiz_result:code})};
 $("f").onsubmit=function(e){e.preventDefault();var f=e.target,p=f.p.value.replace(/[^\d+]/g,"");if(/^09\d{8}$/.test(p))p="+886"+p.slice(1);if(!/^\+\d{9,15}$/.test(p)){$("mg").textContent="請輸入正確的手機號碼";return}
 var s=base();s.name_7ba7=f.n.value.trim();s.phone_5933=p;s.want_contact_0a1b=true;$("mg").textContent="送出中…";
 send(s).then(function(ok){if(ok){dl.push({event:"quiz_lead",quiz_id:K,quiz_audience:Z.aud,quiz_result:code});f.innerHTML='<p class="msg">已收到！專人會盡快與你聯繫 🙌</p>'}else $("mg").textContent="送出失敗，請稍後再試，或直接用 LINE 傳訊息給我們"}).catch(function(){$("mg").textContent="送出失敗，請稍後再試，或直接用 LINE 傳訊息給我們"})}}
+(function(){var h=$("hero"),U=["https://static.wixstatic.com/media/b1e15e_4676ac5574fb49d3bc750c56b2f0d578~mv2.jpg/v1/fill/w_1100,h_560,al_c,q_70/h.webp", "https://static.wixstatic.com/media/b1e15e_3cb1ca9fb6af4bdbbee8195c53525084~mv2.jpg/v1/fill/w_1100,h_560,al_c,q_70/h.webp", "https://static.wixstatic.com/media/b1e15e_7775460ab8444eb8af385495e576d26d~mv2.jpg/v1/fill/w_1100,h_560,al_c,q_70/h.webp", "https://static.wixstatic.com/media/b1e15e_76e1f0b689474fdb87c72ac49d90dfc1~mv2.jpg/v1/fill/w_1100,h_560,al_c,q_70/h.webp"],n=0;U.forEach(function(u,i){var d=document.createElement("div");d.className="sl"+(i?"":" on");d.style.backgroundImage="url("+u+")";h.insertBefore(d,h.firstChild)});var s=h.querySelectorAll(".sl");n=s.length-1;setInterval(function(){s[n].classList.remove("on");n=(n+1)%s.length;s[n].classList.add("on")},4800)})();
 var pa=P.get("a");if(pa&&AUD.indexOf(pa)>0)cur=pa;tabs();grid();var pq=P.get("q");if(pq&&QZ[pq])start(pq);
 </script></body></html>
