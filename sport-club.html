@@ -168,6 +168,20 @@ details{border:1.5px solid var(--line);border-radius:10px}summary::after{color:v
 
 /* ===== embed in Wix ===== */
 .stage .bg{background-image:var(--bgd)}@media(max-width:759px){.stage .bg{background-image:var(--bgm)}}
+.ex-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ex{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .35s,box-shadow .35s}
+.ex:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,.08)}
+.exi{display:block;aspect-ratio:16/10;background:#eee center/cover}
+.ext{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.ext b{font-size:17px;line-height:1.4}.ext small{color:var(--muted);font-size:14.5px}.ext em{font-style:normal;color:var(--c);font-weight:700;font-size:14.5px;margin-top:4px}
+.ex-note{color:var(--muted);font-size:14px;margin:12px 0 0}
+.ex-read{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ex-read a{color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.rvw-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rvw{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.rvw .st{color:var(--gold);letter-spacing:2px;font-size:15px}
+.rvw blockquote{margin:8px 0 10px;font-size:15.5px;line-height:1.8}
+.rvw figcaption{color:var(--muted);font-size:14px;font-weight:700}
 </style>
 </head>
 <body>
@@ -208,6 +222,21 @@ details{border:1.5px solid var(--line);border-radius:10px}summary::after{color:v
     <h2>可以這樣玩</h2>
     <p class="lead">不用先決定所有景點，告訴我們方向就好。</p>
     <div class="grid"><div class="card"><div class="ic">⛳</div><h3>高爾夫</h3><p>依打球人數與場數安排，不打球的家人另有行程。</p></div><div class="card"><div class="ic">🤿</div><h3>浮潛・潛水</h3><p>海上活動依天候安排，並預留備案。</p></div><div class="card"><div class="ic">🥾</div><h3>登山健行</h3><p>依隊員體力與路線難度安排，入園申請提早準備。</p></div><div class="card"><div class="ic">🚴</div><h3>單車</h3><p>可討論租車或自帶車、補給點與隨隊車。</p></div></div>
+  </section>
+
+  <section class="rv" id="examples">
+    <h2>參考行程範例</h2>
+    <p class="lead">以下是網站上已有的行程，運動社團可以拿來參考，天數、景點與節奏都能依你們的團調整。</p>
+    <div class="ex-grid"><a class="ex" href="https://www.feng-yang.com/lu-you-1/%E5%8C%97%E6%B5%B7%E9%81%93%EF%BD%9C-%E6%97%AD%E5%B7%9D%E4%B8%89%E6%97%A5%E6%BB%91%E9%9B%AA%E6%96%B0%E6%89%8B%E6%95%99%E5%AD%B85%E6%97%A5" target="_top"><span class="exi" style="background-image:url('https://static.wixstatic.com/media/b45548_6e8ef8b079484aa3b05c98f4185b5b4d~mv2.jpg/v1/fill/w_640,h_400,al_c,q_80/t.jpg')"></span><span class="ext"><b>北海道旭川滑雪 5 日（三天教學）</b><small>適合：滑雪社、第一次滑雪的同好團</small><em>看行程內容 →</em></span></a><a class="ex" href="https://www.feng-yang.com/lu-you-1/%E8%B6%8A%E5%8D%97%EF%BD%9C%E5%AF%8C%E5%9C%8B%E5%B3%B6%E9%A6%99%E5%B3%B6%E8%B7%A8%E6%B5%B7%E7%BA%9C%E8%BB%8A%E5%85%AD%E6%97%A5" target="_top"><span class="exi" style="background-image:url('https://static.wixstatic.com/media/b45548_fa90a2143e1c4adf9bbaec8031857689~mv2.jpg/v1/fill/w_640,h_400,al_c,q_80/t.jpg')"></span><span class="ext"><b>越南富國島 6 日</b><small>適合：喜歡海島、出海活動的社團</small><em>看行程內容 →</em></span></a><a class="ex" href="https://www.feng-yang.com/lu-you-1/%E7%BE%8E%E5%8A%A0%EF%BD%9C%E7%8F%AD%E5%A4%AB%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92%E9%9B%99%E5%9F%8E%E5%A0%A1%E9%A3%AF%E5%BA%97%E6%BA%AB%E5%93%A5%E8%8F%AF%E8%A5%BF%E9%9B%85%E5%9C%96%E5%8D%81%E6%97%A5" target="_top"><span class="exi" style="background-image:url('https://static.wixstatic.com/media/b45548_ca99532b2fe74386ac23fb2c8bc5a461~mv2.jpeg/v1/fill/w_640,h_400,al_c,q_80/t.jpeg')"></span><span class="ext"><b>美加班夫國家公園 10 日</b><small>適合：喜歡戶外、自然景觀的社團</small><em>看行程內容 →</em></span></a></div>
+    <p class="ex-note">行程內容與出發日期以各行程頁及專人提案為準。</p>
+    <h3 style="margin:22px 0 0;font-size:17px">延伸閱讀</h3>
+    <ul class="ex-read"><li><a href="https://www.feng-yang.com/post/hokkaido-ski-club-reunion-trip" target="_top">同學會、社團一起去北海道滑雪的安排重點</a></li><li><a href="https://www.feng-yang.com/post/plan-098-ski-group-organize" target="_top">滑雪團怎麼揪？組團的 5 個步驟</a></li><li><a href="https://www.feng-yang.com/post/plan-010-phuquoc-club" target="_top">富國島社團旅遊怎麼規劃？</a></li></ul>
+  </section>
+
+  <section class="rv" id="reviews">
+    <h2>客人好評</h2>
+    <p class="lead">來自出團旅客的真實回饋（摘錄，姓名已隱藏）。</p>
+    <div class="rvw-grid"><figure class="rvw"><div class="st">★★★★★</div><blockquote>謝謝洋劭哥與司機大哥，這幾天細心又周到的行程與交通安排……讓大家有一個難忘的回憶～</blockquote><figcaption>— 林小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>謝謝洋劭、司機用心的安排，讓大家高高興興出門，平平安安回家！</blockquote><figcaption>— 戴小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>七天精彩旅程～這七天不只有美景、美食，更有滿滿的歡笑聲與難忘回憶。</blockquote><figcaption>— 朱小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>感謝這 6 天讓我開心的、美好的人事物……人生的第五次出國非常順利平安。</blockquote><figcaption>— 洪小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>非常謝謝旅行社一路從日本陪伴，協助我們同仁順利返台！……讓我們能夠安心面對並妥善處理後續事宜。</blockquote><figcaption>— 威先生</figcaption></figure></div>
   </section>
 
   <section class="rv">

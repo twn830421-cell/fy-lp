@@ -168,6 +168,20 @@ details{border:1.5px solid var(--line);border-radius:10px}summary::after{color:v
 
 /* ===== embed in Wix ===== */
 .stage .bg{background-image:var(--bgd)}@media(max-width:759px){.stage .bg{background-image:var(--bgm)}}
+.ex-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ex{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .35s,box-shadow .35s}
+.ex:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,.08)}
+.exi{display:block;aspect-ratio:16/10;background:#eee center/cover}
+.ext{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.ext b{font-size:17px;line-height:1.4}.ext small{color:var(--muted);font-size:14.5px}.ext em{font-style:normal;color:var(--c);font-weight:700;font-size:14.5px;margin-top:4px}
+.ex-note{color:var(--muted);font-size:14px;margin:12px 0 0}
+.ex-read{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ex-read a{color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.rvw-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rvw{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.rvw .st{color:var(--gold);letter-spacing:2px;font-size:15px}
+.rvw blockquote{margin:8px 0 10px;font-size:15.5px;line-height:1.8}
+.rvw figcaption{color:var(--muted);font-size:14px;font-weight:700}
 </style>
 </head>
 <body>
@@ -208,6 +222,21 @@ details{border:1.5px solid var(--line);border-radius:10px}summary::after{color:v
     <h2>可以這樣玩</h2>
     <p class="lead">不用先決定所有景點，告訴我們方向就好。</p>
     <div class="grid"><div class="card"><div class="ic">🏭</div><h3>產業參訪</h3><p>依社員產業安排企業參訪與交流。</p></div><div class="card"><div class="ic">🤝</div><h3>友好社交流</h3><p>拜訪海外友好社，安排交流餐敘。</p></div><div class="card"><div class="ic">🍷</div><h3>社友聯誼旅遊</h3><p>眷屬一起出遊，行程有參訪也有放鬆。</p></div><div class="card"><div class="ic">🎖️</div><h3>年度活動</h3><p>配合社務年度、授證或例會安排出遊。</p></div></div>
+  </section>
+
+  <section class="rv" id="examples">
+    <h2>參考行程範例</h2>
+    <p class="lead">以下是網站上已有的行程，商業社團可以拿來參考，天數、景點與節奏都能依你們的團調整。</p>
+    <div class="ex-grid"><a class="ex" href="https://www.feng-yang.com/lu-you-1/%E4%B8%AD%E6%9D%B1%E6%AD%90%EF%BD%9C%E5%B8%83%E9%81%94%E4%BD%A9%E6%96%AF%E5%8D%81%E5%85%AD%E6%B9%96%E5%B8%83%E5%88%97%E5%BE%B7%E6%B9%96%E5%9B%9B%E5%9C%8B%E5%8D%81%E6%97%A5" target="_top"><span class="exi" style="background-image:url('https://static.wixstatic.com/media/5dacf2_e8e10620b92d4a65b2fb342a3fbdeeb7~mv2.png/v1/fill/w_640,h_400,al_c,q_80/t.png')"></span><span class="ext"><b>中東歐四國 10 日</b><small>適合：商會、協會年度出訪與會員聯誼</small><em>看行程內容 →</em></span></a><a class="ex" href="https://www.feng-yang.com/lu-you-1/%E7%AB%8B%E5%B1%B1%E9%BB%91%E9%83%A8%EF%BD%9C-%E9%9B%AA%E7%89%86%E3%83%BB%E5%90%88%E6%8E%8C%E6%9D%91%E3%83%BB%E4%B8%8B%E5%91%82%E6%BA%AB%E6%B3%895%E6%97%A5" target="_top"><span class="exi" style="background-image:url('https://static.wixstatic.com/media/b45548_96848ff780924cdc8149f4c5c413fcd5~mv2.jpg/v1/fill/w_640,h_400,al_c,q_80/t.jpg')"></span><span class="ext"><b>立山黑部・合掌村・下呂溫泉 5 日</b><small>適合：扶輪社、獅子會交流晚宴＋溫泉</small><em>看行程內容 →</em></span></a><a class="ex" href="https://www.feng-yang.com/lu-you-1/%E9%A6%AC%E4%BE%86%E8%A5%BF%E4%BA%9E%EF%BD%9C%E5%90%89%E9%9A%86%E5%9D%A1%E9%A6%AC%E5%85%AD%E7%94%B2%E5%A4%A7%E7%B4%85%E8%8A%B1%E6%B5%B7%E4%B8%8A%E5%B1%8B%E4%BA%94%E6%97%A5" target="_top"><span class="exi" style="background-image:url('https://static.wixstatic.com/media/b45548_8088e658037143f5a696ffe92a45cb23~mv2.jpg/v1/fill/w_640,h_400,al_c,q_80/t.jpg')"></span><span class="ext"><b>馬來西亞吉隆坡・馬六甲 5 日</b><small>適合：短天數的商會考察與聯誼</small><em>看行程內容 →</em></span></a></div>
+    <p class="ex-note">行程內容與出發日期以各行程頁及專人提案為準。</p>
+    <h3 style="margin:22px 0 0;font-size:17px">延伸閱讀</h3>
+    <ul class="ex-read"><li><a href="https://www.feng-yang.com/post/plan-159-cee-chamber" target="_top">商會去奧地利旅遊怎麼安排？</a></li><li><a href="https://www.feng-yang.com/post/gero-onsen-club-trip-banquet" target="_top">扶輪社、獅子會去下呂溫泉：交流晚宴怎麼安排？</a></li><li><a href="https://www.feng-yang.com/post/plan-144-malaysia-chamber" target="_top">商會去馬來西亞考察怎麼安排？</a></li></ul>
+  </section>
+
+  <section class="rv" id="reviews">
+    <h2>客人好評</h2>
+    <p class="lead">來自出團旅客的真實回饋（摘錄，姓名已隱藏）。</p>
+    <div class="rvw-grid"><figure class="rvw"><div class="st">★★★★★</div><blockquote>謝謝洋劭哥與司機大哥，這幾天細心又周到的行程與交通安排……讓大家有一個難忘的回憶～</blockquote><figcaption>— 林小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>謝謝洋劭、司機用心的安排，讓大家高高興興出門，平平安安回家！</blockquote><figcaption>— 戴小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>七天精彩旅程～這七天不只有美景、美食，更有滿滿的歡笑聲與難忘回憶。</blockquote><figcaption>— 朱小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>感謝這 6 天讓我開心的、美好的人事物……人生的第五次出國非常順利平安。</blockquote><figcaption>— 洪小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>非常謝謝旅行社一路從日本陪伴，協助我們同仁順利返台！……讓我們能夠安心面對並妥善處理後續事宜。</blockquote><figcaption>— 威先生</figcaption></figure></div>
   </section>
 
   <section class="rv">

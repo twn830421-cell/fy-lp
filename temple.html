@@ -168,6 +168,20 @@ details{border:1.5px solid var(--line);border-radius:10px}summary::after{color:v
 
 /* ===== embed in Wix ===== */
 .stage .bg{background-image:var(--bgd)}@media(max-width:759px){.stage .bg{background-image:var(--bgm)}}
+.ex-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ex{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .35s,box-shadow .35s}
+.ex:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,.08)}
+.exi{display:block;aspect-ratio:16/10;background:#eee center/cover}
+.ext{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.ext b{font-size:17px;line-height:1.4}.ext small{color:var(--muted);font-size:14.5px}.ext em{font-style:normal;color:var(--c);font-weight:700;font-size:14.5px;margin-top:4px}
+.ex-note{color:var(--muted);font-size:14px;margin:12px 0 0}
+.ex-read{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ex-read a{color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.rvw-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rvw{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.rvw .st{color:var(--gold);letter-spacing:2px;font-size:15px}
+.rvw blockquote{margin:8px 0 10px;font-size:15.5px;line-height:1.8}
+.rvw figcaption{color:var(--muted);font-size:14px;font-weight:700}
 </style>
 </head>
 <body>
@@ -208,6 +222,21 @@ details{border:1.5px solid var(--line);border-radius:10px}summary::after{color:v
     <h2>可以這樣玩</h2>
     <p class="lead">不用先決定所有景點，告訴我們方向就好。</p>
     <div class="grid"><div class="card"><div class="ic">🏮</div><h3>進香謁祖</h3><p>依宮廟日程安排進香與交流。</p></div><div class="card"><div class="ic">🙏</div><h3>交流參訪</h3><p>拜訪友宮，安排交流與餐敘。</p></div><div class="card"><div class="ic">🚌</div><h3>多車分梯</h3><p>人數多可分車分梯，動線事先規劃。</p></div><div class="card"><div class="ic">🍱</div><h3>素食與餐食</h3><p>素食、葷素分桌事先安排。</p></div></div>
+  </section>
+
+  <section class="rv" id="examples">
+    <h2>參考行程範例</h2>
+    <p class="lead">以下是網站上已有的行程，宮廟進香可以拿來參考，天數、景點與節奏都能依你們的團調整。</p>
+    <div class="ex-grid"><a class="ex" href="https://www.feng-yang.com/lu-you-1/%E9%87%91%E5%BB%88%EF%BD%9C%E8%BF%8E%E5%AA%BD%E7%A5%96%E9%81%8A%E9%BC%93%E6%B5%AA%E5%B6%BC%E4%BA%94%E6%97%A5" target="_top"><span class="exi" style="background-image:url('https://static.wixstatic.com/media/b45548_f7e7acee10da4302b978b0afce00b1f2~mv2.jpg/v1/fill/w_640,h_400,al_c,q_80/t.jpg')"></span><span class="ext"><b>金廈｜迎媽祖・遊鼓浪嶼 5 日</b><small>適合：宮廟交流參訪、信眾旅遊</small><em>看行程內容 →</em></span></a><a class="ex" href="https://www.feng-yang.com/lu-you-1/%E7%AB%8B%E5%B1%B1%E9%BB%91%E9%83%A8%EF%BD%9C-%E9%9B%AA%E7%89%86%E3%83%BB%E5%90%88%E6%8E%8C%E6%9D%91%E3%83%BB%E4%B8%8B%E5%91%82%E6%BA%AB%E6%B3%895%E6%97%A5" target="_top"><span class="exi" style="background-image:url('https://static.wixstatic.com/media/b45548_96848ff780924cdc8149f4c5c413fcd5~mv2.jpg/v1/fill/w_640,h_400,al_c,q_80/t.jpg')"></span><span class="ext"><b>立山黑部・高山老街 5 日</b><small>適合：宮廟、社團春季出國參訪</small><em>看行程內容 →</em></span></a></div>
+    <p class="ex-note">行程內容與出發日期以各行程頁及專人提案為準。</p>
+    <h3 style="margin:22px 0 0;font-size:17px">延伸閱讀</h3>
+    <ul class="ex-read"><li><a href="https://www.feng-yang.com/post/temple-pilgrimage-group-checklist" target="_top">宮廟進香團怎麼辦？包車、用餐、住宿與分工清單</a></li><li><a href="https://www.feng-yang.com/post/taiwan-mazu-pilgrimage-temples" target="_top">大甲媽祖遶境與白沙屯、北港、新港、鹿港進香路線</a></li><li><a href="https://www.feng-yang.com/post/plan-116-tateyama-takayama-temple-club" target="_top">宮廟、社團春季參訪去高山老街，半日怎麼逛？</a></li></ul>
+  </section>
+
+  <section class="rv" id="reviews">
+    <h2>客人好評</h2>
+    <p class="lead">來自出團旅客的真實回饋（摘錄，姓名已隱藏）。</p>
+    <div class="rvw-grid"><figure class="rvw"><div class="st">★★★★★</div><blockquote>謝謝洋劭哥與司機大哥，這幾天細心又周到的行程與交通安排……讓大家有一個難忘的回憶～</blockquote><figcaption>— 林小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>謝謝洋劭、司機用心的安排，讓大家高高興興出門，平平安安回家！</blockquote><figcaption>— 戴小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>七天精彩旅程～這七天不只有美景、美食，更有滿滿的歡笑聲與難忘回憶。</blockquote><figcaption>— 朱小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>感謝這 6 天讓我開心的、美好的人事物……人生的第五次出國非常順利平安。</blockquote><figcaption>— 洪小姐</figcaption></figure><figure class="rvw"><div class="st">★★★★★</div><blockquote>非常謝謝旅行社一路從日本陪伴，協助我們同仁順利返台！……讓我們能夠安心面對並妥善處理後續事宜。</blockquote><figcaption>— 威先生</figcaption></figure></div>
   </section>
 
   <section class="rv">
